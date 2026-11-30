@@ -1,4 +1,5 @@
-"""
+"""Vegetation and water indices (NDVI, NDMI, NDRE, CRSWIR), parcel statistics and climatological anomalies.
+
 Wskaźniki i anomalie.
 
 - NDVI, NDMI, NDRE, CRSWIR z rastrów Sentinel-2; statystyki działek z pasem wewnętrznym.

@@ -1,4 +1,5 @@
-"""
+"""Offline self-test with synthetic data (no network, no keys): all tasks end to end plus unit tests.
+
 Test AgriScreen v1 bez sieci i bez kluczy:  python -m agriscreen.selftest [--out KATALOG]
 
 1. Dane syntetyczne (stałe ziarna): ERA5-Land 1991–2024, stacja Météo-France 5 km od winnicy, SWI z udawanego

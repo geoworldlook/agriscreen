@@ -1,4 +1,5 @@
-"""
+"""Vineyard card (W3b): parcel class against its own history and plain-language sentences for the grower.
+
 Karta winnicy (W3b): zdania dla winiarza.
 
 Klasa działki wobec własnej historii, zdania karty (EN dla panelu, PL zachowane), kategorie suszy gleby wg progów

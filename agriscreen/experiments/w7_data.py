@@ -1,4 +1,5 @@
-"""
+"""Experiment W7: download of ICOS ground-measurement archives, stored unchanged with a checksum manifest.
+
 W7 (protokół docs/evidence/W7_protokol_wskazowki.md, D-093) — pobieranie danych pomiarowych ICOS.
 
 Zasada: zapisujemy oryginalne archiwa ZIP bez zmian i dla każdego pliku wiersz w MANIFEST_W7.csv

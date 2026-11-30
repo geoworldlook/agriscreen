@@ -1,4 +1,5 @@
-"""
+"""Runtime setup (Colab or local) and the CSV result registry.
+
 Środowisko uruchomienia i rejestr wyników.
 
 - setup_runtime: Colab albo lokalnie — git pull (tylko fast-forward), brakujące pakiety, Google Earth Engine.

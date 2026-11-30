@@ -1,4 +1,5 @@
-"""
+"""W3b: each vineyard parcel against its own history, with jackknife confidence intervals over years.
+
 ================================================================================
 MOJA WINNICA (W3b) — DZIAŁKA WOBEC WŁASNEJ HISTORII
 ================================================================================

@@ -1,4 +1,5 @@
-"""
+"""Validation of the soil-water layer (ERA5-Land, SWI) against in-situ sensors at three stations (protocol W2 + REF).
+
 Walidacja warstwy wody na trzech stacjach (W2 + REF, protokół docs/evidence/W2_REF_protokol_walidacji.md).
 
 ERA5-Land 0–100 cm i satelitarny SWI wobec czujników w gruncie: ISMN Condom (po regułach A4), ICOS Auradé (Gers)

@@ -1,4 +1,5 @@
-"""
+"""Local runs on Windows, macOS or Linux: settings, the weekly job and publishing the panel to GitHub.
+
 Uruchamianie na własnym komputerze (Windows, macOS, Linux) bez Colab: ustawienia lokalne, przebieg tygodniowy
 i publikacja panelu na GitHub.
 
