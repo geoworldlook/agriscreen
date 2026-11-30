@@ -25,7 +25,7 @@ także ręcznie: *Actions → weekly → Run workflow*). Komputer z Harmonograme
 ```powershell
 cd $HOME\Desktop
 git clone https://github.com/geoworldlook/agriscreen-data.git
-robocopy "G:\Mój dysk\GeoWorldLook\agriwatch" agriscreen-data /E /XD logs _selftest /XF .agriscreen.lock
+robocopy "G:\Mój dysk\GeoWorldLook\agriwatch\data" agriscreen-data\data /E /XD logs _selftest /XF .agriscreen.lock
 cd agriscreen-data
 "data/registry/.agriscreen.lock`ndata/_selftest/" | Out-File -Encoding utf8 .gitignore
 git add -A
@@ -34,7 +34,8 @@ git push
 ```
 
 Plik większy niż 100 MB GitHub odrzuci (sprawdź: `Get-ChildItem -Recurse | Where Length -gt 100MB`). Całość
-najlepiej poniżej 2 GB. Folderu `secrets` **nie** kopiuj.
+najlepiej poniżej 2 GB. Kopiujemy **tylko** podfolder `data` (w `agriwatch` leżą też stare kopie kodu: `.git`,
+`agriscreen`, `scripts`, `.github`, których nie przenosimy). Folderu `secrets` **nie** kopiuj.
 
 ### 2. Token do repozytorium danych
 
