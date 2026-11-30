@@ -1,4 +1,5 @@
-"""
+"""In-situ soil-moisture sensors (ISMN, SMOSMANIA Condom): reading, quality control and daily series.
+
 Czujniki wilgotności gleby w gruncie (ISMN, SMOSMANIA Condom).
 
 Odczyt plików ISMN, kontrola jakości, reguły A4 (warianty W1–W3), dzienne serie 20 i 30 cm, korelacja z przedziałem

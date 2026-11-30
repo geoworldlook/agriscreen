@@ -1,4 +1,5 @@
-"""
+"""Tasks in run order (run_all); each result or error is written to the run registry.
+
 Zadania AgriScreen v1 w kolejności uruchamiania (`run_all`). Każde zadanie: fn(rt, cfg) -> {"message", ...};
 run_task zapisuje wynik w rejestrze gwl_runs, a błąd jednego zadania nie zatrzymuje kolejnych.
 

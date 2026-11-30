@@ -1,4 +1,5 @@
-"""
+"""Experiments (off by default): within-vineyard zones (W3c), "lowest in 5 years" months (W3d), hints vs ground truth (W7).
+
 Eksperymenty: anomalie konkretnych miejsc wewnątrz winnicy. Domyślnie wyłączone (`run_all(experiments=True)`).
 
 - zones.py (W3c, protokół docs/evidence/W3c_protokol_strefy.md): miejsce wobec reszty działki i własnych 5 lat,

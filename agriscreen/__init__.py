@@ -1,4 +1,5 @@
-"""
+"""AgriScreen: vineyards compared with their own history from open Copernicus data (Sentinel-2, ERA5-Land, SWI).
+
 AgriScreen v1 — winnice wobec własnej historii z otwartych danych Copernicus.
 
 Produkt: panel EN dla 15 winnic w okolicy Condom (Gers) i jego dane JSON (panel.html, panel_data.json).

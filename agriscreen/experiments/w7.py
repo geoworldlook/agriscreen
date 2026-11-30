@@ -1,4 +1,5 @@
-"""
+"""Experiment W7: AgriScreen hints checked against ground measurements (ICOS, ISMN, Météo-France) with a jackknife CI.
+
 W7 — wskazówki AgriScreen potwierdzone pomiarami (protokół docs/evidence/W7_protokol_wskazowki.md, D-093).
 
 Prawda = tylko wartości zmierzone (QC 0) z archiwów ICOS L2, czujnik ISMN Condom i Météo-France (§1).

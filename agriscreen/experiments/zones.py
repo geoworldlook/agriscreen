@@ -1,4 +1,5 @@
-"""
+"""Experiment W3c: within-vineyard zones that are worse than usual, compared with the rest of the parcel.
+
 ================================================================================
 STREFA „GORSZA NIŻ ZWYKLE” (W3c)
 ================================================================================

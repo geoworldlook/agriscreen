@@ -1,4 +1,5 @@
-"""
+"""Command line for local runs (no Colab): run, weekly, publish, self-test.
+
 Polecenia AgriScreen z wiersza poleceń (komputer lokalny, bez Colab):
 
     python -m agriscreen run        [--data-dir DIR] [--no-ingest] [--experiments]   wszystkie zadania

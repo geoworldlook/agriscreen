@@ -1,4 +1,5 @@
-"""
+"""Local weather: Météo-France daily data, validation of ERA5-Land, frost and heat days, SPI and the forecast.
+
 Pogoda okolicy winnic.
 
 - Dane dobowe Météo-France (Gers, Lot-et-Garonne) i walidacja ERA5-Land: Tmin, Tmax, opad, SPI.

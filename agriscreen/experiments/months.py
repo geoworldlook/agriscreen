@@ -1,4 +1,5 @@
-"""
+"""Experiment W3d: places inside a vineyard at their lowest value in 5 years, tested against chance.
+
 ================================================================================
 MIEJSCE „NAJNIŻEJ OD 5 LAT” (W3d)
 ================================================================================

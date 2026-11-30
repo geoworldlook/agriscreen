@@ -1,4 +1,5 @@
-"""
+"""All AgriScreen settings in one place; method values come from protocols registered before computing.
+
 Konfiguracja AgriScreen v1. Jedno miejsce na wszystkie ustawienia; ścieżki względne liczone od katalogu projektu.
 
 Wartości metod (okna, progi, okresy) pochodzą z protokołów zarejestrowanych przed liczeniem (docs/evidence/*_protokol_*.md;

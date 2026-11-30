@@ -1,4 +1,5 @@
-"""
+"""The product: the English panel for 15 vineyards (panel.html and panel_data.json).
+
 Panel AgriScreen (EN, 15 winnic): produkt wersji 1.
 
 Układ jak aplikacja Wago (projekt ESA WineEO): lista winnic, mapa Leaflet na zdjęciu satelitarnym Esri World Imagery

@@ -1,4 +1,5 @@
-"""
+"""Input data: Sentinel-2 L2A from Google Earth Engine (incremental, with a manifest), ERA5-Land and the satellite soil water index.
+
 Pobieranie danych wejściowych.
 
 - Sentinel-2 L2A (COPERNICUS/S2_SR_HARMONIZED) z Google Earth Engine, przyrostowo z manifestem JSON: 10 pasm
