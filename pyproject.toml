@@ -26,6 +26,8 @@ agriscreen = ["assets/*.css"]
 
 [tool.ruff]
 line-length = 120
+# skrypty badawcze w docs/evidence zostają w wersji, w której je uruchomiono (dowód); kod produktu: agriscreen/
+extend-exclude = ["docs/evidence", "*.ipynb"]   # notatniki jak w CI (--exclude "*.ipynb")
 
 [tool.ruff.lint]
 # błędy i pułapki; styl adnotacji i kolejność importów zostają jak w kodzie
