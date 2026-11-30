@@ -33,3 +33,6 @@ extend-exclude = ["docs/evidence", "*.ipynb"]   # notatniki jak w CI (--exclude 
 # błędy i pułapki; styl adnotacji i kolejność importów zostają jak w kodzie
 select = ["E4", "E7", "E9", "F", "B"]
 ignore = ["B008", "B023", "B028", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

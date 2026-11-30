@@ -111,6 +111,7 @@ agriscreen/                 Python package (docs/ARCHITEKTURA.md)
 ├── local.py                local runs: settings, weekly job, publishing to GitHub (python -m agriscreen)
 ├── experiments/            W3c zones, W3d months (off by default); W7 hints vs ground measurements
 └── selftest.py             offline end-to-end test on synthetic data (runs in CI on every push)
+tests/                      pytest entry point for the same self-tests
 notebooks/                  AgriScreen_Monitor (Colab), AgriScreen_story (blog), and their generators;
                             build_local.py makes AgriScreen_Local (Jupyter on your computer, not in git);
                             experiments/ holds executed experiment notebooks (W3e, W7)
@@ -150,6 +151,7 @@ summary`. Keys are read only from a folder on Drive. Outputs: `data/05_Final_Out
 ```bash
 pip install -r requirements.txt
 python -m agriscreen.selftest --out /tmp/agriscreen_selftest   # synthetic data, all tasks, a few minutes
+pytest -q                                                     # the same checks as separate pytest tests
 ruff check agriscreen
 ```
 
