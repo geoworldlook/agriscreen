@@ -125,6 +125,7 @@ def run(settings: Dict[str, Any], ingest_data: bool = True, experiments: Optiona
     from agriscreen import pipeline
     from agriscreen.config import make_config
     from agriscreen.runtime import setup_runtime
+    ee_status = "pominięte (--no-ingest)" if not ingest_data else "ok"
     try:
         rt = setup_runtime(CODE_DIR, gee_project=settings["gee_project"], pull=False, install=False,
                            init_gee=ingest_data, data_dir=settings["data_dir"], allow_auth=False)
@@ -132,13 +133,14 @@ def run(settings: Dict[str, Any], ingest_data: bool = True, experiments: Optiona
         logger.error(f"Earth Engine niedostępny ({e}); przebieg bez pobierania Sentinel-2 i ERA5-Land")
         rt = setup_runtime(CODE_DIR, pull=False, install=False, init_gee=False, data_dir=settings["data_dir"])
         ingest_data = False
+        ee_status = f"błąd: {type(e).__name__}: {e}"   # jawnie w podsumowaniu: bez GEE nie ma nowych scen
     cfg = make_config(CODE_DIR, data_dir=settings["data_dir"])
     exp = settings["experiments"] if experiments is None else experiments
     results = pipeline.run_all(rt, cfg, ingest_data=ingest_data, experiments=exp)
     if not ingest_data:                          # SWI (Copernicus Data Space) nie zależy od GEE
         from agriscreen.runtime import run_task
         results["ingest_swi"] = run_task(rt, "ingest_swi", pipeline.task_ingest_swi, rt, cfg)
-    return {"results": results, "cfg": cfg, "rt": rt, "experiments": exp}
+    return {"results": results, "cfg": cfg, "rt": rt, "experiments": exp, "earth_engine": ee_status}
 
 
 def publish(cfg: Dict[str, Any], settings: Dict[str, Any], experiments: bool = False,
@@ -224,6 +226,10 @@ def weekly(settings: Dict[str, Any], ingest_data: bool = True, do_publish: bool 
         status = {k: ("ok" if isinstance(v, dict) and not v.get("skipped") else "skipped" if isinstance(v, dict)
                       else "error") for k, v in res["results"].items()}
         summary["tasks"] = status
+        summary["earth_engine"] = res["earth_engine"]
+        panel_data = os.path.join(res["cfg"]["OUTPUT_DIR"], "panel_data.json")
+        if os.path.exists(panel_data):
+            summary["last_scene"] = json.load(open(panel_data, encoding="utf-8")).get("last_scene")
         if do_publish and status.get("panel") == "ok":
             summary["publish"] = publish(res["cfg"], settings, experiments=res["experiments"])
         else:

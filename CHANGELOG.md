@@ -9,6 +9,16 @@ field of 31 commits, now the author's GitHub address). Commit order, dates, mess
 unchanged; protocol files are identical, so their registered SHA-256 sums still match. Commit IDs changed: original →
 intermediate → new in `docs/evidence/historia_git_mapa.csv`, details in `docs/evidence/historia_git.md`.
 
+## 1.4.1 — 2026-12-04
+
+- Fix: the weekly run in GitHub Actions reported success although Earth Engine refused the service account
+  (missing role *Service Usage Consumer* on the project), so no Sentinel-2 scene was fetched after 2026-10-31 and the
+  panel stayed on that date. `last_weekly.json` now records `earth_engine` (`ok` or the error) and `last_scene`;
+  an Earth Engine error fails the workflow and opens the “Weekly run failed” issue. The panel is still published.
+- Extra fallback schedule Tuesday and Friday 07:47 UTC: GitHub delayed the Thursday 3.12 run by a day.
+- README: `pip install -r requirements.txt pytest ruff` and `pytest -q` work without `pip install -e .`
+  (`pythonpath` in `pyproject.toml`).
+
 ## 1.4.0 — 2026-11-27
 
 - The weekly run moves to GitHub Actions (`.github/workflows/weekly.yml`, Monday and Thursday 05:30 UTC, also by hand).

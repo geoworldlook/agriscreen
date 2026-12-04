@@ -1,6 +1,7 @@
 # Przebieg tygodniowy w GitHub Actions
 
 Od wersji 1.4.0 główną ścieżką jest workflow `.github/workflows/weekly.yml` (poniedziałek i czwartek, 05:30 UTC,
+zapas wtorek i piątek 07:47 UTC,
 także ręcznie: *Actions → weekly → Run workflow*). Komputer z Harmonogramem zadań i Colab zostają zapasem.
 
 ## Jak to działa
@@ -11,7 +12,8 @@ także ręcznie: *Actions → weekly → Run workflow*). Komputer z Harmonograme
 2. Klucze z sekretów GitHub trafiają do folderu `secrets/` obok danych (poza oboma repozytoriami) i są kasowane na końcu.
 3. `python -m agriscreen weekly --no-pull`: wszystkie zadania, Earth Engine przez konto serwisowe
    (`EE_SERVICE_ACCOUNT_KEY`), panel do `docs/showcase` i commit w tym repozytorium (GitHub Pages).
-4. Kontrola podsumowania `data/logs/last_weekly.json`: zadanie z błędem albo nieopublikowany panel = przebieg nieudany.
+4. Kontrola podsumowania `data/logs/last_weekly.json`: zadanie z błędem, nieopublikowany panel albo Earth Engine
+   niedostępny (`earth_engine` ≠ `ok`, czyli brak nowych scen) = przebieg nieudany.
 5. Nowy stan (sceny, cache, rejestr, logi) wraca commitem do `agriscreen-data`.
 6. Nieudany przebieg otwiera issue „Weekly run failed”; udany je zamyka.
 
@@ -53,6 +55,10 @@ najlepiej poniżej 2 GB. Kopiujemy **tylko** podfolder `data` (w `agriwatch` le�
 2. Role: **Earth Engine Resource Viewer** i **Service Usage Consumer**.
 3. Konto → *Keys → Add key → Create new key → JSON*; plik się pobierze.
 4. Sekret `EE_SERVICE_ACCOUNT_KEY`: wklej **całą zawartość** pliku JSON. Potem usuń plik z dysku.
+
+Bez roli **Service Usage Consumer** Earth Engine odrzuca konto („Caller does not have required permission to use
+project …”): panel się publikuje, ale bez nowych scen, a przebieg kończy się błędem (od 1.4.1). Rolę nadaje się na
+stronie IAM projektu (*Grant access*, adres e-mail konta serwisowego z pliku JSON, pole `client_email`).
 
 Jeśli projekt GEE nie nazywa się `ee-geoworldlook`, dodaj zmienną (zakładka *Variables*) `EE_PROJECT`.
 

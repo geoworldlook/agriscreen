@@ -5,7 +5,7 @@
 [![weekly](https://github.com/geoworldlook/agriscreen/actions/workflows/weekly.yml/badge.svg)](https://github.com/geoworldlook/agriscreen/actions/workflows/weekly.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/geoworldlook/agriscreen/blob/main/notebooks/AgriScreen_Monitor.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.4.0-green)
+![Version](https://img.shields.io/badge/version-1.4.1-green)
 
 AgriScreen tells a winegrower near Condom (Gers, south-west France) whether a vineyard parcel is **unusual right now
 compared with its own history**, and how far that answer can be trusted. It covers 15 vineyards (0.7–4.1 ha) and
@@ -149,7 +149,7 @@ summary`. Keys are read only from a folder on Drive. Outputs: `data/05_Final_Out
 **Locally, without network or keys:**
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt pytest ruff                  # pytest finds the package via pythonpath in pyproject.toml
 python -m agriscreen.selftest --out /tmp/agriscreen_selftest   # synthetic data, all tasks, a few minutes
 pytest -q                                                     # the same checks as separate pytest tests
 ruff check agriscreen
