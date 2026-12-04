@@ -16,6 +16,8 @@ intermediate → new in `docs/evidence/historia_git_mapa.csv`, details in `docs/
   panel stayed on that date. `last_weekly.json` now records `earth_engine` (`ok` or the error) and `last_scene`;
   an Earth Engine error fails the workflow and opens the “Weekly run failed” issue. The panel is still published.
 - Extra fallback schedule Tuesday and Friday 07:47 UTC: GitHub delayed the Thursday 3.12 run by a day.
+- Panel header: date of the run (“updated …”) and, outside the Sentinel-2 season `S2_MONTHS` (April–October), a note
+  that the next scene comes in April. The last scene of 31 October is the end of the season, not stale data.
 - README: `pip install -r requirements.txt pytest ruff` and `pytest -q` work without `pip install -e .`
   (`pythonpath` in `pyproject.toml`).
 

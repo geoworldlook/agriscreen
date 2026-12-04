@@ -369,6 +369,7 @@ def panel_data(out_dir: str, cfg: Dict[str, Any], forecast: Any = "fetch") -> Di
     return {"generated": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"), "last_scene": last.strftime("%Y-%m-%d"),
             "freeze": (summ or {}).get("freeze", ""), "protocol": ((summ or {}).get("protocol_sha256") or "")[:12],
             "region": cfg.get("PANEL_REGION", "Condom · Gers, France"),
+            "s2_months": list(cfg["S2_MONTHS"]),
             "map": shapes, "pixels": pixels, "weather": wx, "soil_now": soil_now,
             "sites": {sid: {"qc_ok": bool(qc.get(sid, False)), "n_pixels": _r(npx.get(sid), 0)} for sid in sites},
             "dates": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in days],
@@ -1024,7 +1025,7 @@ def panel_html(data: Dict[str, Any], standalone: bool = True) -> str:
 <style>{_leaflet_css()}
 {_CSS}</style>
 <header class="top"><div class="logo">{_LEAF}AgriScreen <small>· vineyards against their own history</small></div>
-<div class="meta">{esc(data.get('region', ''))} · last scene {esc(fmt_date(data['last_scene']))} · tests frozen {esc(data['freeze'])}</div>
+<div class="meta">{esc(data.get('region', ''))} · updated {esc(fmt_date(data.get('generated', '')))} · last scene {esc(fmt_date(data['last_scene']))}{esc(season_note(data))} · tests frozen {esc(data['freeze'])}</div>
 </header>
 <nav class="tabs" aria-label="Sections"><a href="#map">Overview</a><a href="#season">Season</a><a href="#weather">Weather</a><a href="#trust-sec">Trust</a></nav>
 <div class="app">
@@ -1084,6 +1085,18 @@ and gives no irrigation advice. Tests registered before computing (protocol {esc
         return body
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" '
             f'content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head><body>\n{body}\n</body></html>')
+
+
+def season_note(data: Dict[str, Any]) -> str:
+    """Poza sezonem S2_MONTHS nowych scen nie ma z założenia; mówimy to wprost zamiast udawać zastój danych."""
+    months = data.get("s2_months")
+    if not months or not data.get("generated"):
+        return ""
+    m0, m1 = months
+    if m0 <= pd.Timestamp(data["generated"]).month <= m1:
+        return ""
+    name = lambda m: pd.Timestamp(2000, m, 1).month_name()[:3]   # noqa: E731
+    return f" (satellite season {name(m0)}–{name(m1)}; next scene in {pd.Timestamp(2000, m0, 1).month_name()})"
 
 
 def fmt_date(d: str) -> str:
