@@ -1,6 +1,6 @@
 [project]
 name = "agriscreen"
-version = "1.4.0"
+version = "1.4.1"
 description = "Vineyards against their own history, from open Copernicus data (Sentinel-2, ERA5-Land, CLMS SWI)"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -36,3 +36,4 @@ ignore = ["B008", "B023", "B028", "B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]   # README: pip install -r requirements.txt && pytest works without pip install -e .

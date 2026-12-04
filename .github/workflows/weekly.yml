@@ -13,10 +13,12 @@ name: weekly
 
 on:
   schedule:
-    # Monday and Thursday 05:30 UTC. GitHub sometimes skips scheduled jobs under load; the run is incremental,
-    # so a second run in a week only adds what is new.
+    # Monday and Thursday 05:30 UTC, plus Tuesday and Friday 07:47 UTC as a fallback: GitHub delays or drops
+    # scheduled jobs under load (the Thursday 3.12.2026 run started only on Friday). The run is incremental,
+    # so an extra run only adds what is new.
     - cron: "30 5 * * 1"
     - cron: "30 5 * * 4"
+    - cron: "47 7 * * 2,5"
   workflow_dispatch:
 
 permissions:
@@ -93,6 +95,9 @@ jobs:
           print(json.dumps(s, ensure_ascii=False, indent=1))
           errors = [k for k, v in s.get("tasks", {}).items() if v == "error"]
           pub = str(s.get("publish", ""))
+          ee = str(s.get("earth_engine", ""))
+          if ee != "ok":     # without Earth Engine there are no new Sentinel-2 scenes: the panel would silently go stale
+              sys.exit(f"Earth Engine unavailable, no new scenes (last scene {s.get('last_scene')}): {ee}")
           if errors:
               sys.exit(f"tasks with errors: {', '.join(errors)}")
           if "nieudany" in pub or "błąd" in pub or s.get("tasks", {}).get("panel") != "ok":
