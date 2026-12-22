@@ -3,7 +3,8 @@
 Stan na 2026-11-02, wersja 1.3.1. Jedna strona do orientacji; szczegóły w dokumentach z §7.
 
 **Najważniejszy wynik (W7, D-093):** gdy AgriScreen mówi „gleba w okolicy jest sucha”, czujniki w gruncie
-potwierdziły to w 81% dni (przypadkiem 49%; 11 stanowisk, 4783 dni) — **potwierdzone**. Wskazówka o roślinności
+potwierdziły to w 81% dni (przypadkiem 49%; 11 stanowisk, 4783 dni) — **potwierdzone**. Przy samych winnicach (czujnik
+ISMN Condom) tylko w 55% dni (przypadkiem 38%), na pozostałych 10 stacjach w 76–94%. Wskazówka o roślinności
 wobec zmierzonego parowania — **niepotwierdzona** (67% wobec 52%, przedział obejmuje przypadek).
 
 **Przepływ danych (jedno zdanie):** dane otwarte (Copernicus, stacje) → co poniedziałek komputer liczy wszystko sam

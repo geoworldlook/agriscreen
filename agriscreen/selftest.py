@@ -349,6 +349,9 @@ def check_panel(cfg: Dict[str, Any], with_experiments: bool = True) -> None:
     rel6 = px["dates"][0]["stats"]["VINEYARD_06"]["ndvi_rel"]      # p10 ≤ 0 ≤ p90 wokół mediany działki
     assert rel6 is not None and rel6[1] <= 0 <= rel6[2] and rel6[3] > 0, rel6
     assert pdata["weather"].get("last10") and "forecast" not in pdata["weather"] and pdata["soil_now"], pdata["weather"]
+    era = pd.read_csv(_out(cfg, "era5_daily_anomalies.csv"), header=[0, 1], index_col=0, parse_dates=True)
+    newest = era[("ERA5L_SM_RZ", "percentile")].dropna().index[-1].strftime("%Y-%m-%d")
+    assert pdata["soil_now"]["date"] == newest, ("wskaźnik gleby = najnowszy dzień ERA5-Land", pdata["soil_now"], newest)
     assert "unpkg.com/leaflet@1.9.4" in html and ".leaflet-pane" in html and "World_Imagery" in html
     status = {r["what"]: r["status"] for r in pdata["trust"]}
     w3c = [s for w, s in status.items() if w.startswith("Zones vs usual")]

@@ -333,17 +333,25 @@ def panel_data(out_dir: str, cfg: Dict[str, Any], forecast: Any = "fetch") -> Di
         soil_pct = e[("ERA5L_SM_RZ", "percentile")].dropna()
         soil_pct = soil_pct[soil_pct.index >= pd.Timestamp(first).replace(month=1, day=1)]
     last = pd.Timestamp(days[-1]) if days else pd.Timestamp.now().normalize()
-    soil, soil_now = None, None
-    if len(soil_pct):
-        sd = soil_pct[soil_pct.index <= last + pd.Timedelta(days=1)]
-        if len(sd):
-            p = float(sd.iat[-1])
-            code, label, _ = card.water_category(p, cfg)
-            soil = {"soil_class": card._swi_class(p, cfg), "percentile": p, "category": {"code": code, "label": label},
-                    "date": sd.index[-1], "clim_ref": (str(cfg["CLIM_REF"][0])[:4], str(cfg["CLIM_REF"][1])[:4])}
-            soil_now = {"pct": _r(p, 0), "code": code, "label": card.WATER_LABEL_EN.get(code, ""),
-                        "class": soil["soil_class"], "date": sd.index[-1].strftime("%Y-%m-%d"),
-                        "clim_ref": f"{soil['clim_ref'][0]}–{soil['clim_ref'][1]}"}
+
+    def soil_state(sp: pd.Series) -> Optional[Dict[str, Any]]:
+        """Stan gleby z ostatniego dnia szeregu percentyli (klasa, kategoria, data, okres odniesienia)."""
+        if not len(sp):
+            return None
+        p = float(sp.iat[-1])
+        code, label, _ = card.water_category(p, cfg)
+        return {"soil_class": card._swi_class(p, cfg), "percentile": p, "category": {"code": code, "label": label},
+                "date": sp.index[-1], "clim_ref": (str(cfg["CLIM_REF"][0])[:4], str(cfg["CLIM_REF"][1])[:4])}
+
+    # karta działki: gleba z dnia ostatniej sceny; wskaźnik „Soil dryness”: najnowszy dzień ERA5-Land (poza sezonem S2
+    # scena bywa sprzed miesięcy, a gleba jest aktualna)
+    soil = soil_state(soil_pct[soil_pct.index <= last + pd.Timedelta(days=1)])
+    newest, soil_now = soil_state(soil_pct), None
+    if newest:
+        code = newest["category"]["code"]
+        soil_now = {"pct": _r(newest["percentile"], 0), "code": code, "label": card.WATER_LABEL_EN.get(code, ""),
+                    "class": newest["soil_class"], "date": newest["date"].strftime("%Y-%m-%d"),
+                    "clim_ref": f"{newest['clim_ref'][0]}–{newest['clim_ref'][1]}"}
 
     cards = {}
     for sid in sites:
@@ -860,7 +868,7 @@ function gauge() {
   const lab = s.label.charAt(0).toUpperCase() + s.label.slice(1);
   $('gauge').innerHTML = `<h3>Soil dryness · area</h3><svg viewBox="0 0 220 122" width="100%" style="max-width:260px" role="img" aria-label="Soil dryness gauge">${svg}</svg>` +
     `<div class="lab">${esc(lab)}${s.code && s.code.startsWith('D') ? ' (' + s.code + ')' : ''}</div>` +
-    `<p class="small">Soil 0–100 cm, ERA5-Land (~9 km): percentile ${s.pct} vs ${s.clim_ref} · ${fmt(s.date)}. Checked against soil sensors at 3 stations: moderate agreement (anomaly correlation about 0.6). Drought classes use the US Drought Monitor percentile thresholds on this ERA5-Land percentile; this is not the USDM product.</p>`;
+    `<p class="small">Soil 0–100 cm, ERA5-Land (~9 km): percentile ${s.pct} vs ${s.clim_ref} · ${fmt(s.date)}, the newest day available. The vineyard cards use the soil on the day of the last satellite scene. Checked against soil sensors at 3 stations: moderate agreement (anomaly correlation about 0.6). Drought classes use the US Drought Monitor percentile thresholds on this ERA5-Land percentile; this is not the USDM product.</p>`;
 }
 function weather() {
   const W = D.weather || {}, F = W.forecast || [], t = W.fc_thr || {frost: 0, heat: 35};
