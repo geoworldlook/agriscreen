@@ -9,6 +9,15 @@ field of 31 commits, now the author's GitHub address). Commit order, dates, mess
 unchanged; protocol files are identical, so their registered SHA-256 sums still match. Commit IDs changed: original →
 intermediate → new in `docs/evidence/historia_git_mapa.csv`, details in `docs/evidence/historia_git.md`.
 
+## 1.4.2 — 2026-12-22
+
+- Panel, “Soil dryness” gauge: shows the newest ERA5-Land day. Until now it stopped at the day of the last Sentinel-2
+  scene, so outside the season it kept the soil of 1 November (percentile 10) while the data went on to 13 December
+  (percentile 14). The vineyard cards still use the soil on the day of the last scene, with its date.
+- “How far to trust it” and README: the W7 “dry soil” result is also given for Condom alone, the only sensor near the
+  vineyards: 55% vs 38% by chance, against 76–94% at the other 10 stations. The number was in
+  `docs/evidence/W7_wyniki.md` but not next to the headline 81%. Test, protocol and verdict are unchanged.
+
 ## 1.4.1 — 2026-12-04
 
 - Fix: the weekly run in GitHub Actions reported success although Earth Engine refused the service account

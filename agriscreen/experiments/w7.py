@@ -282,6 +282,9 @@ _TRUST = {
            "measured evapotranspiration below its usual level: 7 ICOS towers in forests and grasslands "
            "(not vineyards), June–September"),
 }
+# Wynik opisowy K1 dla jedynego czujnika przy winnicach (docs/evidence/W7_wyniki.md §1); ważny tylko dla tego zamrożenia.
+_K1_CONDOM = {"2026-09-30": "; at Condom, the only sensor near these vineyards, 55% vs 38% by chance (683 hint days); "
+                            "76–94% at the other 10 stations"}
 
 
 def trust_rows(out_dir: str) -> List[Dict[str, str]]:
@@ -303,6 +306,8 @@ def trust_rows(out_dir: str) -> List[Dict[str, str]]:
                   f"({int(r['n_hint'])} hint {unit}, {int(r['years_hint'])} years)")
         if not ok and str(r.get("werdykt", "")).startswith("za mało"):
             result += "; too little data for a verdict"
+        if key == "K1":
+            result += _K1_CONDOM.get(str(r.get("freeze", "")), "")
         rows.append({"what": what, "against": against + f" (pre-registered W7, {str(r['protocol_sha256'])[:8]}…)",
                      "result": result, "status": "confirmed" if ok else "not confirmed"})
     return rows
